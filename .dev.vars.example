@@ -1,0 +1,3 @@
+KEY=local-key
+BASE_URL=http://localhost:8824
+MAIL_DOMAIN=example.com

@@ -1,0 +1,13 @@
+{
+  "name": "nyyon-book",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-19",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public" },
+  "d1_databases": [{ "binding": "DB", "database_name": "nyyon-book", "database_id": "local", "migrations_dir": "migrations" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": { "BASE_URL": "", "MAIL_DOMAIN": "" },
+  "observability": { "enabled": true }
+}
