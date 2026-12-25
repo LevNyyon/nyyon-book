@@ -9,7 +9,8 @@ import { MAILS } from '../tools/send_invite.js';
 import { makeBooking, moveBooking, cancelBooking, down } from '../workflows/booking.js';
 import { LIMITS, lengthOf } from '../lib/knowledge.js';
 
-const bad = (msg, status = 400) => Response.json({ msg }, { status });
+// the page reads msg, other tools read error, as on /api/v1
+const bad = (msg, status = 400) => Response.json({ msg, error: msg }, { status });
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 
 const picker = S => `<section class="pick" aria-label="Pick a time">

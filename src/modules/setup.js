@@ -81,8 +81,8 @@ export default { slug: 'setup', async handle(req, env, ctx, url) {
   const { S } = env, D = S.steps;
   if (req.method === 'POST') {
     const b = await req.json().catch(() => ({})), f = Object.hasOwn(SAVE, b.step) && SAVE[b.step];
-    if (!f) return Response.json({ msg: 'Unknown step.' }, { status: 400 });
-    try { await f(env, b, k => b[k]?.[0]); } catch (e) { if (!e.say) throw e; return Response.json({ msg: e.message }, { status: 400 }); }
+    if (!f) return Response.json({ msg: 'Unknown step.', error: 'Unknown step.' }, { status: 400 });
+    try { await f(env, b, k => b[k]?.[0]); } catch (e) { if (!e.say) throw e; return Response.json({ msg: e.message, error: e.message }, { status: 400 }); }
     return Response.json({ ok: true });
   }
   const next = Object.keys(D).find(k => !D[k]), left = Object.values(D).filter(x => !x).length, is = k => k === next, from = S.email && sender(env).from.email, days = Object.keys(S.hours).map(d => DAYS[d].slice(0, 3)).join(', ');
